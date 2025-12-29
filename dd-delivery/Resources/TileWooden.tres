@@ -1,0 +1,10 @@
+[gd_resource type="BoxMesh" load_steps=3 format=3 uid="uid://bd2cmj0qa22s"]
+
+[ext_resource type="Texture2D" uid="uid://b0ins7kx1nohd" path="res://Assets/Textures/woodentile.jpg" id="1_c0wb0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0wb0"]
+albedo_texture = ExtResource("1_c0wb0")
+
+[resource]
+material = SubResource("StandardMaterial3D_c0wb0")
+size = Vector3(2, 2, 2)

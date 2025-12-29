@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://cp20l3cbkint3"]
+
+[ext_resource type="BoxMesh" uid="uid://bd2cmj0qa22s" path="res://Resources/TileWooden.tres" id="1_h5na8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ogiqo"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qm84i"]
+points = PackedVector3Array(-10, 0, -10, -10, 0, 10, 10, 0, -10, 10, 0, 10)
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_lqfcb"]
+item/0/name = "woodenTile"
+item/0/mesh = ExtResource("1_h5na8")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/mesh_cast_shadow = 1
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+
+[node name="TileWoodenFloor" type="StaticBody3D" parent="."]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TileWoodenFloor"]
+mesh = ExtResource("1_h5na8")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="TileWoodenFloor"]
+mesh = SubResource("BoxMesh_ogiqo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TileWoodenFloor"]
+shape = SubResource("ConvexPolygonShape3D_qm84i")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = SubResource("MeshLibrary_lqfcb")
+data = {
+"cells": PackedInt32Array(1, 65535, 786432, 1, 65534, 983040, 1, 65533, 983040, 1, 65532, 983040, 2, 65532, 983040, 2, 65533, 983040, 2, 65534, 983040, 2, 65535, 983040, 0, 65535, 983040, 0, 65534, 983040, 0, 65533, 983040, 0, 65532, 983040, 65535, 65532, 983040, 65535, 65533, 983040, 65535, 65534, 983040, 65535, 65535, 983040, 65534, 65535, 983040, 65534, 65534, 983040, 65534, 65533, 983040, 65534, 65532, 983040)
+}
+metadata/_editor_floor_ = Vector3(0, -1, 0)
